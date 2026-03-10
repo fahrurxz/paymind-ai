@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PayMind AI — Autonomous Agent with Wallet</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+
+    <!-- ── Header ── -->
+    <header>
+      <div class="logo">
+        <span class="logo-icon">⬡</span>
+        <span class="logo-text">PayMind <span class="ai">AI</span></span>
+      </div>
+      <p class="tagline">Autonomous AI Agent · USDT Micropayments · Self-Custodial WDK Wallet</p>
+      <div class="wdk-badge">Powered by <strong>Tether WDK</strong> · ERC-20 USDT on Sepolia · Real On-Chain Transactions</div>
+    </header>
+
+    <!-- ── Status Bar ── -->
+    <div class="status-bar">
+      <div class="status-item">
+        <span class="status-dot loading" id="backend-dot"></span>
+        <span id="backend-label">Backend: connecting…</span>
+      </div>
+      <div class="status-item">
+        <span class="status-dot loading" id="wdk-dot"></span>
+        <span id="wdk-label">WDK: loading…</span>
+      </div>
+      <div class="status-item">
+        <span class="status-dot loading" id="wallet-dot"></span>
+        <span id="wallet-label">Wallet: loading…</span>
+      </div>
+    </div>
+
+    <!-- ── Inline Error Banner ── -->
+    <div class="error-banner hidden" id="error-banner">
+      <span class="error-icon">⚠</span>
+      <span id="error-message"></span>
+      <button class="error-close" onclick="dismissError()">&#x2715;</button>
+    </div>
+
+    <!-- ── Input Section ── -->
+    <section class="input-section">
+      <div class="input-group">
+        <textarea
+          id="taskInput"
+          rows="3"
+          placeholder="Enter your task… e.g. Find the best low-risk DeFi yield opportunity today"
+        ></textarea>
+        <button id="runBtn" onclick="runAgent()">
+          <span class="btn-icon">▶</span> Run Agent
+        </button>
+      </div>
+      <div class="example-tasks">
+        <span>Try:</span>
+        <button class="chip" onclick="setTask('Find the best low-risk DeFi yield opportunity today')">DeFi Yield</button>
+        <button class="chip" onclick="setTask('Analyze current Bitcoin and Ethereum market conditions')">Crypto Market</button>
+        <button class="chip" onclick="setTask('Research top NFT collections by floor price today')">NFT Research</button>
+      </div>
+    </section>
+
+    <!-- ── Autonomous Scanner Status ── -->
+    <section class="autonomous-section" id="autonomous-section">
+      <div class="autonomous-header">
+        <span class="auto-icon">🤖</span>
+        <h3>Autonomous DeFi Scanner</h3>
+        <span class="auto-badge" id="auto-status-badge">Connecting…</span>
+        <button class="btn-trigger" onclick="triggerScan()">⚡ Scan Now</button>
+      </div>
+      <div class="auto-meta" id="auto-meta">Loading scanner state…</div>
+      <div id="auto-opportunities"></div>
+      <div id="auto-alerts"></div>
+    </section>
+
+    <!-- ── Agent DeFi Positions ── -->
+    <section class="positions-section" id="positions-section">
+      <div class="positions-header">
+        <span class="pos-icon">📊</span>
+        <h3>Agent DeFi Positions</h3>
+        <span class="pos-subtitle">On-chain capital managed autonomously by the agent</span>
+        <button class="btn-trigger btn-deposit" onclick="manualDeposit()">⬆ Deposit</button>
+        <button class="btn-trigger btn-withdraw" onclick="manualWithdraw()">⬇ Withdraw</button>
+      </div>
+      <div id="pos-wallet-info"></div>
+      <div id="pos-active"></div>
+      <div id="pos-stats"></div>
+      <div id="pos-history"></div>
+    </section>
+
+    <!-- ── Loading Spinner ── -->
+    <div id="loading" class="loading hidden">
+      <div class="spinner"></div>
+      <p id="loading-msg">Agent is thinking…</p>
+      <p class="loading-step" id="loading-step"></p>
+    </div>
+
+    <!-- ── Results ── -->
+    <div id="results" class="results hidden">
+
+      <!-- Pipeline progress bar -->
+      <div class="pipeline">
+        <div class="pipe-step" id="step-goal">
+          <div class="pipe-dot"></div>
+          <span>Goal</span>
+        </div>
+        <div class="pipe-connector"></div>
+        <div class="pipe-step" id="step-plan">
+          <div class="pipe-dot"></div>
+          <span>Plan</span>
+        </div>
+        <div class="pipe-connector"></div>
+        <div class="pipe-step" id="step-eval">
+          <div class="pipe-dot"></div>
+          <span>Evaluation</span>
+        </div>
+        <div class="pipe-connector"></div>
+        <div class="pipe-step" id="step-wallet">
+          <div class="pipe-dot"></div>
+          <span>Payment</span>
+        </div>
+        <div class="pipe-connector"></div>
+        <div class="pipe-step" id="step-tool">
+          <div class="pipe-dot"></div>
+          <span>Tool</span>
+        </div>
+        <div class="pipe-connector"></div>
+        <div class="pipe-step" id="step-analysis">
+          <div class="pipe-dot"></div>
+          <span>Analysis</span>
+        </div>
+      </div>
+
+      <!-- Cards grid -->
+      <div class="cards-grid">
+
+        <!-- Goal -->
+        <div class="card" id="card-goal">
+          <div class="card-header">
+            <span class="card-icon">🎯</span>
+            <h3>Goal</h3>
+          </div>
+          <p id="out-goal"></p>
+        </div>
+
+        <!-- Plan -->
+        <div class="card" id="card-plan">
+          <div class="card-header">
+            <span class="card-icon">📋</span>
+            <h3>Execution Plan</h3>
+          </div>
+          <ol id="out-plan"></ol>
+        </div>
+
+        <!-- Payment Decision -->
+        <div class="card" id="card-payment">
+          <div class="card-header">
+            <span class="card-icon">💡</span>
+            <h3>Payment Decision</h3>
+          </div>
+          <div id="out-payment"></div>
+        </div>
+
+        <!-- Wallet Transaction -->
+        <div class="card" id="card-wallet">
+          <div class="card-header">
+            <span class="card-icon">💳</span>
+            <h3>Wallet Transaction</h3>
+            <span class="wdk-pill" id="wdk-pill" style="display:none">Tether WDK</span>
+          </div>
+          <div id="out-wallet"></div>
+        </div>
+
+        <!-- Tool Result (full width) -->
+        <div class="card wide" id="card-tool">
+          <div class="card-header">
+            <span class="card-icon">🔧</span>
+            <h3>Tool Result</h3>
+          </div>
+          <div id="out-tool"></div>
+        </div>
+
+        <!-- Final Analysis (full width, highlighted) -->
+        <div class="card wide highlight-card" id="card-analysis">
+          <div class="card-header">
+            <span class="card-icon">✨</span>
+            <h3>Final Analysis</h3>
+          </div>
+          <p id="out-analysis"></p>
+        </div>
+
+        <!-- Agent Logs (full width) -->
+        <div class="card wide" id="card-logs">
+          <div class="card-header">
+            <span class="card-icon">📟</span>
+            <h3>Agent Logs</h3>
+          </div>
+          <div class="log-container" id="out-logs"></div>
+        </div>
+
+      </div><!-- /cards-grid -->
+    </div><!-- /results -->
+
+  </div><!-- /container -->
+
+  <script src="script.js"></script>
+</body>
+</html>

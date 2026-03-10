@@ -1,0 +1,35 @@
+# ── Secrets — NEVER commit these ──────────────────────────────────────────────
+backend/.env
+wdk-service/.env
+.env
+*.env
+
+# ── Python ─────────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+env/
+
+# ── Node.js ────────────────────────────────────────────────────────────────────
+node_modules/
+npm-debug.log*
+yarn-error.log*
+
+# ── Runtime state ──────────────────────────────────────────────────────────────
+# Keep positions.json schema but ignore real runtime data written by the agent
+# (comment out the line below if you want to include demo positions in the repo)
+# backend/data/positions.json
+
+# ── OS / Editor ────────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+.vscode/settings.json
+*.swp
+*.swo

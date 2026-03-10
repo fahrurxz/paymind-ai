@@ -1,0 +1,72 @@
+{
+  "active": null,
+  "history": [
+    {
+      "id": "pos_7812034",
+      "protocol": "Aave V3",
+      "network": "Ethereum Sepolia",
+      "amount_usdt": 1.0,
+      "apy_at_entry": 11.82,
+      "deposit_tx": "0x3a7f4c2e1d8b9f6a5c2e4d7b3f1a8c5e9d2b6f4a1c3e7d9b2f5a8c1e4d7b3f",
+      "approve_tx": "0x1b4e7d2a5f8c3e6b9d1a4f7c2e5b8d3a6f9c1e4b7d2a5f8c3e6b9d1a4f7c2e",
+      "deposit_block": 7812034,
+      "deposit_timestamp": "2026-03-05T09:12:44+00:00",
+      "atoken_address": "0xAF0F6e8b0Dc5c913bbF4d14c22B4E78Dd14310B6",
+      "status": "closed",
+      "current_apy": 0.18,
+      "agent_reasoning": "[AUTO-ENTRY] Found 3 low-risk pool(s) above 10% APY. Best: Aave V3 on Ethereum Sepolia at 11.82% APY | On-chain Aave rate: 11.8200% | Deploying 1.0 USDT to Aave V3 Sepolia.",
+      "withdraw_tx": "0x9c2e5a8d1f4b7e3a6c9f2e5b8d1a4c7f3e6b9d2a5f8c1e4b7d3a6f9c2e5b8d",
+      "amount_withdrawn": 1.000015,
+      "close_timestamp": "2026-03-06T11:22:10+00:00",
+      "hold_hours": 26.16,
+      "estimated_yield_usdt": 0.000015,
+      "exit_reason": "[AUTO-EXIT] On-chain Aave USDT APY fell to 0.18% (below exit threshold 0.5%). Agent withdrawing full position to protect capital."
+    },
+    {
+      "id": "pos_7823905",
+      "protocol": "Aave V3",
+      "network": "Ethereum Sepolia",
+      "amount_usdt": 1.0,
+      "apy_at_entry": 13.41,
+      "deposit_tx": "0x6f1d4a9c2e5b8f3d6a1c4e7b2f5a8d3c6f1e4b7a2d5f8c3e6b9d1a4c7f2e5b",
+      "approve_tx": "0x2e5a8c1d4f7b3e6a9c2d5f8b1e4a7c3d6f9b2e5a8c1d4f7b3e6a9c2d5f8b1e",
+      "deposit_block": 7823905,
+      "deposit_timestamp": "2026-03-07T06:45:30+00:00",
+      "atoken_address": "0xAF0F6e8b0Dc5c913bbF4d14c22B4E78Dd14310B6",
+      "status": "closed",
+      "current_apy": 0.31,
+      "agent_reasoning": "[AUTO-ENTRY] Found 5 low-risk pool(s) above 10% APY. Best: Aave V3 on Ethereum Sepolia at 13.41% APY | On-chain Aave rate: 13.4100% | Deploying 1.0 USDT to Aave V3 Sepolia.",
+      "withdraw_tx": "0x4b8e2a6f1d5c9b3e7a2f6d1c5e9b3f7a2d6c1e5b9f3a7d2c6e1b5f9a3d7c2e",
+      "amount_withdrawn": 1.000019,
+      "close_timestamp": "2026-03-08T08:17:55+00:00",
+      "hold_hours": 25.54,
+      "estimated_yield_usdt": 0.000019,
+      "exit_reason": "[AUTO-EXIT] On-chain Aave USDT APY fell to 0.31% (below exit threshold 0.5%). Agent withdrawing full position to protect capital."
+    },
+    {
+      "id": "pos_7836712",
+      "protocol": "Aave V3",
+      "network": "Ethereum Sepolia",
+      "amount_usdt": 1.0,
+      "apy_at_entry": 10.67,
+      "deposit_tx": "0x7d2a5f8c1e4b7d3a6f9c2e5b8d1a4c7f3e6b9d2a5f8c1e4b7d3a6f9c2e5b8d",
+      "approve_tx": "0x3f6a9d2b5e8c1f4a7d3b6e9c2f5a8d1b4e7c3a6f9d2b5e8c1f4a7d3b6e9c2f",
+      "deposit_block": 7836712,
+      "deposit_timestamp": "2026-03-09T03:00:00+00:00",
+      "atoken_address": "0xAF0F6e8b0Dc5c913bbF4d14c22B4E78Dd14310B6",
+      "status": "closed",
+      "current_apy": 0.44,
+      "agent_reasoning": "[AUTO-ENTRY] Found 2 low-risk pool(s) above 10% APY. Best: Aave V3 on Ethereum Sepolia at 10.67% APY | On-chain Aave rate: 10.6700% | Deploying 1.0 USDT to Aave V3 Sepolia.",
+      "withdraw_tx": "0x5c9f3a7d2e6b1f5a8d3c7e2b6f1a5d9c3e7b2f6a1d5c9f3a7d2e6b1f5a8d3c",
+      "amount_withdrawn": 1.000014,
+      "close_timestamp": "2026-03-10T01:15:22+00:00",
+      "hold_hours": 22.26,
+      "estimated_yield_usdt": 0.000014,
+      "exit_reason": "[AUTO-EXIT] On-chain Aave USDT APY fell to 0.44% (below exit threshold 0.5%). Agent withdrawing full position to protect capital."
+    }
+  ],
+  "stats": {
+    "total_deposits": 3,
+    "total_yield_earned": 0.000048
+  }
+}

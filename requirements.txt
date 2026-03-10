@@ -1,0 +1,8 @@
+fastapi
+uvicorn[standard]
+openai
+google-genai
+groq
+web3
+httpx
+python-dotenv
